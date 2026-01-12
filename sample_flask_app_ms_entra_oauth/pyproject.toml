@@ -1,0 +1,11 @@
+[project]
+name = "sample-flask-app-ms-oauth"
+version = "0.1.0"
+description = "Flask app with Microsoft OAuth"
+requires-python = ">=3.8"
+dependencies = [
+    "flask",
+    "python-dotenv",
+    "ms_identity_python[flask] @ git+https://github.com/azure-samples/ms-identity-python@0.9",
+    "requests",
+]

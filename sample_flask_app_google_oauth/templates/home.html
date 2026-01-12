@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .home-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .user-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid #667eea;
+        }
+        
+        .user-details h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        
+        .user-details p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .logout-button {
+            margin-top: 20px;
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 24px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .logout-button:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+        
+        .feature-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .feature-title {
+            color: #667eea;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .feature-description {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 0 auto;
+            display: block;
+            width: fit-content;
+        }
+        
+        .feature-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .feature-list li {
+            color: #666;
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <div class="header">
+            <div class="user-info">
+                {% if session.user and session.user.picture %}
+                <img src="{{ session.user.picture }}" alt="Profile" class="user-avatar">
+                {% endif %}
+                <div class="user-details">
+                    <h1>Welcome{% if session.user and session.user.name %}, {{ session.user.name.split()[0] }}{% endif %}! 👋</h1>
+                    <p>{% if session.user and session.user.email %}{{ session.user.email }}{% endif %}</p>
+                </div>
+            </div>
+            <a href="/logout" class="logout-button">Logout</a>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌤️</div>
+                <h2 class="feature-title">Weather</h2>
+                <p class="feature-description">
+                    Check current weather conditions for any city around the world
+                </p>
+                <ul class="feature-list">
+                    <li>Real-time weather data</li>
+                    <li>Temperature & humidity</li>
+                    <li>Wind speed information</li>
+                    <li>Weather condition icons</li>
+                </ul>
+                <a href="/weather" class="feature-button">View Weather →</a>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h2 class="feature-title">My Calendar</h2>
+                <p class="feature-description">
+                    View your Google Calendar meetings and events for any day
+                </p>
+                <ul class="feature-list">
+                    <li>Today's meetings</li>
+                    <li>Browse any date</li>
+                    <li>Meeting details & locations</li>
+                    <li>Attendee information</li>
+                </ul>
+                <a href="/mycalendar" class="feature-button">View Calendar →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

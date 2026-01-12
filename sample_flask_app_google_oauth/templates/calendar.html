@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Calendar - Today's Meetings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .calendar-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+        }
+        
+        .header-title h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header-title p {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .nav-link:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .date-navigation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .date-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .date-display {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .nav-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .nav-button:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .date-picker-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .date-picker {
+            padding: 8px 12px;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .go-button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .go-button:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        .today-badge {
+            display: inline-block;
+            background: #ffc107;
+            color: #333;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .event-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .event-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .event-card.all-day {
+            border-left: 5px solid #ffc107;
+        }
+        
+        .event-card.timed {
+            border-left: 5px solid #667eea;
+        }
+        
+        .event-time {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .event-title {
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .event-details {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .event-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .event-detail-item svg {
+            width: 16px;
+            height: 16px;
+            fill: #999;
+        }
+        
+        .no-events {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .no-events-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .no-events h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .no-events p {
+            font-size: 16px;
+        }
+        
+        .event-count {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calendar-container">
+        <div class="header">
+            <div class="header-left">
+                {% if session.user and session.user.picture %}
+                <img src="{{ session.user.picture }}" alt="Profile" class="user-avatar">
+                {% endif %}
+                <div class="header-title">
+                    <h1>📅 My Calendar</h1>
+                    {% if session.user and session.user.name %}
+                    <p>{{ session.user.name }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="/home" class="nav-link">🏠 Home</a>
+                <a href="/weather" class="nav-link">🌤️ Weather</a>
+                <a href="/logout" class="nav-link">Logout</a>
+            </div>
+        </div>
+        
+        <div class="date-navigation">
+            <div class="date-controls">
+                <a href="/mycalendar?date={{ yesterday }}" class="nav-button">⬅️ Previous</a>
+                
+                <div class="date-display">
+                    📆 {{ display_date }}
+                    {% if is_today %}
+                    <span class="today-badge">TODAY</span>
+                    {% endif %}
+                </div>
+                
+                <a href="/mycalendar?date={{ tomorrow }}" class="nav-button">Next ➡️</a>
+            </div>
+            
+            <div class="date-picker-container">
+                <input type="date" id="datePicker" class="date-picker" value="{{ selected_date }}">
+                <button onclick="goToDate()" class="go-button">Go to Date</button>
+                {% if not is_today %}
+                <a href="/mycalendar" class="nav-button" style="background: white; color: #667eea; border-color: white;">📅 Today</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <script>
+            function goToDate() {
+                const selectedDate = document.getElementById('datePicker').value;
+                if (selectedDate) {
+                    window.location.href = `/mycalendar?date=${selectedDate}`;
+                }
+            }
+            
+            // Allow Enter key to submit
+            document.getElementById('datePicker').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    goToDate();
+                }
+            });
+        </script>
+        
+        {% if events %}
+            <div class="event-count">
+                {{ events|length }} meeting{{ 's' if events|length != 1 else '' }} on this day
+            </div>
+            
+            <div class="events-list">
+                {% for event in events %}
+                <div class="event-card {{ 'all-day' if event.is_all_day else 'timed' }}">
+                    <div class="event-time">
+                        {{ '🌅' if event.is_all_day else '⏰' }}
+                        {{ event.time }}
+                    </div>
+                    <div class="event-title">{{ event.summary }}</div>
+                    
+                    <div class="event-details">
+                        {% if event.description %}
+                        <div class="event-detail-item">
+                            📝 {{ event.description[:100] }}{{ '...' if event.description|length > 100 else '' }}
+                        </div>
+                        {% endif %}
+                        
+                        {% if event.location %}
+                        <div class="event-detail-item">
+                            📍 {{ event.location }}
+                        </div>
+                        {% endif %}
+                        
+                        {% if event.attendees > 0 %}
+                        <div class="event-detail-item">
+                            👥 {{ event.attendees }} attendee{{ 's' if event.attendees != 1 else '' }}
+                        </div>
+                        {% endif %}
+                        
+                        {% if event.link %}
+                        <div class="event-detail-item">
+                            <a href="{{ event.link }}" target="_blank" style="color: #667eea; text-decoration: none; font-weight: 600;">
+                                🔗 Open in Google Calendar →
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-events">
+                <div class="no-events-icon">🎉</div>
+                <h2>No meetings on this day!</h2>
+                <p>{% if is_today %}Enjoy your free day{% else %}No events scheduled{% endif %}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
